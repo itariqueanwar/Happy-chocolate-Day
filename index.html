@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#2b160b;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:system-ui, Arial;
+  color:#f5deb3;
+}
+
+.container{
+  text-align:center;
+}
+
+/* Chocolate Bar */
+.bar{
+  position:relative;
+  width:220px;
+  height:360px;
+  margin:20px auto;
+  border-radius:14px;
+  background:#3b1f0f;
+  overflow:hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,.6);
+}
+
+/* Wrapper */
+.wrapper{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(#c49a6c,#8b5a2b);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+  letter-spacing:1px;
+  color:#3b1f0f;
+  transition:transform 2.4s ease;
+  z-index:5;
+}
+
+/* Chocolate pieces */
+.chocolate{
+  position:absolute;
+  inset:12px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:10px;
+}
+
+.piece{
+  background:linear-gradient(#6b3a1c,#3b1f0f);
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:10px;
+  font-size:14px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .6s ease, transform .6s ease;
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.15);
+}
+
+/* Button */
+button{
+  margin-top:18px;
+  padding:12px 30px;
+  background:#f5deb3;
+  color:#3b1f0f;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+/* Active states */
+.unwrap .wrapper{
+  transform:translateY(100%);
+}
+
+.unwrap .piece{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Happy Chocolate Day</h2>
+
+  <div class="bar" id="bar">
+    <div class="wrapper">UNWRAP ME</div>
+
+    <div class="chocolate">
+      <div class="piece">Life can be bitter</div>
+      <div class="piece">You make it sweet</div>
+      <div class="piece">Every moment melts</div>
+      <div class="piece">When I think of you</div>
+      <div class="piece">No brand compares</div>
+      <div class="piece">To what we share</div>
+    </div>
+  </div>
+
+  <button onclick="unwrap()">Unwrap</button>
+</div>
+
+<script>
+function unwrap(){
+  document.getElementById("bar").classList.add("unwrap");
+}
+</script>
+
+</body>
+</html>
